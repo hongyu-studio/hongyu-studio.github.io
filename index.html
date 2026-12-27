@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta content="default-src &apos;none&apos;&#59; script-src &apos;sha256-u5XRmu79plLboIRbY89FwHKsZdnAtiAaEq9gYDTNXYQ=&apos;&#59; style-src &apos;unsafe-inline&apos;&#59; font-src data:&#59; img-src &apos;self&apos; data: https://hongyu-notes.pottedradish512.chatgpt.site&#59; connect-src https://hongyu-notes.pottedradish512.chatgpt.site&#59; frame-src &apos;none&apos;&#59; object-src &apos;none&apos;&#59; form-action &apos;none&apos;&#59; base-uri &apos;none&apos;" http-equiv="Content-Security-Policy"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><!--studio-hero--><link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:77/100)" href="prints/dew-h-da8ae429ff.webp"><link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-aspect-ratio:77/100)" href="prints/dew-v-da5df0ee48.webp"><!--/studio-hero--><title>Hongyu Zhou · Materials &amp; Notes</title><style>:root{--ink:#e7eaf3;--paper:#0b0d14;--accent:#6e9bb0}*{box-sizing:border-box}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta content="default-src &apos;none&apos;&#59; script-src &apos;sha256-Ar1Ica5DC5XCwaF1N2+FfyDEOsCWP12Z0w0WLliiPl4=&apos;&#59; style-src &apos;unsafe-inline&apos;&#59; font-src data:&#59; img-src &apos;self&apos; data: https://hongyu-notes.pottedradish512.chatgpt.site&#59; connect-src https://hongyu-notes.pottedradish512.chatgpt.site&#59; frame-src &apos;none&apos;&#59; object-src &apos;none&apos;&#59; form-action &apos;none&apos;&#59; base-uri &apos;none&apos;" http-equiv="Content-Security-Policy"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><!--studio-hero--><link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:77/100)" href="prints/dew-h-da8ae429ff.webp"><link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-aspect-ratio:77/100)" href="prints/dew-v-da5df0ee48.webp"><!--/studio-hero--><title>Hongyu Zhou · Materials &amp; Notes</title><style>:root{--ink:#e7eaf3;--paper:#0b0d14;--accent:#6e9bb0}*{box-sizing:border-box}
 html,body{margin:0;color:var(--ink);background:var(--paper);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 #site{--mx:clamp(16px,4.8vw,100px);--my:clamp(6px,1.8vh,28px);margin:auto;position:relative;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 #site:not(:has(#english:checked)) .e,#site:has(#english:checked) .z{display:none!important}
@@ -2295,9 +2295,22 @@ Communication   English and Mandarin, technical photography, scientific visualis
   ++seq;request?.abort();request=null;busy=false;arrange=null;ready=false;setMode(false);
   root.hidden=true;surface.replaceChildren();from=null;current=null;index=0;fragment=0;part=0;query='';
  }
+ // Keep the built-in article behind the reader until we know which note
+ // was requested. Never paint the seed article as a loading placeholder.
+ function loading(archive){
+  setMode(archive);arrange=null;bar.hidden=true;root.hidden=false;
+  const status=make('div','nbCenter',say('正在载入手记…','Loading notes…'));
+  status.setAttribute('role','status');surface.replaceChildren(status);
+  // On fast connections the background alone is visible between views.
+  if(status.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   status.animate([{opacity:0},{opacity:1}],{delay:200,duration:120,fill:'backwards'})
+ }
+ function offline(){
+  list=[leaf];current=null;index=0;fragment=0;drawStory(0,true)
+ }
  function fault(retry){
   const warning=make('div','nbCenter');
-  warning.append(make('p','',say('暂时无法读取手记。','This note is temporarily unavailable.')),button('nbRetry',say('重试','Try again'),retry),button('nbRetry',say('返回目录','All notes'),()=>drawIndex()));
+  warning.append(make('p','',say('暂时无法读取手记。','This note is temporarily unavailable.')),button('nbRetry',say('重试','Try again'),retry),ready?button('nbRetry',say('返回目录','All notes'),()=>drawIndex()):button('nbRetry',say('阅读离线首篇','Read the first note offline'),offline));
   root.hidden=false;surface.replaceChildren(warning);arrange=null;bar.hidden=true;
  }
  async function show(i,sign=0,focus=false){
@@ -2314,7 +2327,7 @@ Communication   English and Mandarin, technical photography, scientific visualis
  }
  async function start(wantIndex=false,id=''){
   const read=pending(),ticket=seq;part=0;query='';index=0;fragment=0;current=null;
-  if(wantIndex)drawIndex();else drawStory();
+  ready=false;loading(wantIndex);
   try{
    const data=await read('/feed');if(ticket!==seq||!active())return;
    const titles=value=>{const a=JSON.parse(value);if(!Array.isArray(a)||a.length!==2||!a.every(v=>typeof v==='string'))throw Error();return a};
@@ -2326,10 +2339,14 @@ Communication   English and Mandarin, technical photography, scientific visualis
    ready=true;
    if(catalog)drawIndex();
    else show(Math.max(0,list.findIndex(item=>item.id===id)))
-  }catch{if(seq===ticket&&active()&&catalog)drawIndex()}
+  }catch{
+   if(seq!==ticket||!active())return;
+   if(location.protocol==='file:'){offline();return}
+   fault(()=>start(catalog,id))
+  }
  }
  function leaveIndex(){
-  if(!ready){stop();open.focus({preventScroll:true});return}
+  if(!ready){start();open.focus({preventScroll:true});return}
   if(current||list.length===1&&!list[0].edited&&list[0].id==='leaf')drawStory(0,true);
   else show(index,-1,true)
  }
@@ -2351,7 +2368,13 @@ Communication   English and Mandarin, technical photography, scientific visualis
  document.querySelector('header [for="pg5"]')?.addEventListener('click',()=>{if(active())start()});
  document.addEventListener('change',e=>{
   const input=e.target;
-  if(input===language&&active()){if(catalog)drawIndex();else if(current)drawStory();return}
+  if(input===language&&active()){
+   if(surface.querySelector('[role="status"]'))loading(catalog);
+   else if(catalog&&ready)drawIndex();
+   else if(current)drawStory();
+   else if(surface.querySelector('.nbRetry'))start(catalog);
+   return
+  }
   if(input===cv||input.name==='page'){
    if(!active())stop();else start()
   }
