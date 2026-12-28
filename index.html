@@ -1847,7 +1847,64 @@ html{--u:1px}
  #noteBook .plain h1{align-self:center;grid-row:1;grid-column:1}
  #noteBook .plain .nbBody{grid-row:2;grid-column:1}
 }
-#site.duet:has(#negative:checked) .wall{background-size:contain;background-repeat:no-repeat;background-position:center}</style><style id="studio-layout">/*[]*/</style><style id="copy-flow">#site :is(span.z,span.e,a.openTool)[lang]{white-space:pre-line;overflow-wrap:anywhere}#site .textFlow{min-width:0}#site .textFlow .inlineLink{white-space:normal}@media (min-width:500px) and (min-height:500px) and (min-aspect-ratio:77/100) and (max-aspect-ratio:5/4), (vertical-viewport-segments:2){@media(max-height:880px){#site.duet .stage .story{gap:.72dvh}#site.duet .stage .story p.textFlow{line-height:1.28}#site.duet .stage #page5.entry .entryBody .textFlow{line-height:1.22}}}</style></head><body><div id="site" class="duet"><style id="studio-tone">/*studio-tone-2 [[6,99,98,-1,57,16],[6,100,98,0,58,17],[7,94,98,1,56,18],[5,98,99,1,54,16],[6,97,98,0,56,18],[0,0,1,0,0,1]]*/
+#site.duet:has(#negative:checked) .wall{background-size:contain;background-repeat:no-repeat;background-position:center}</style><style id="studio-layout">/*[]*/</style><style id="copy-flow">#site :is(span.z,span.e,a.openTool)[lang]{white-space:pre-line;overflow-wrap:anywhere}#site .textFlow{min-width:0}#site .textFlow .inlineLink{white-space:normal}@media (min-width:500px) and (min-height:500px) and (min-aspect-ratio:77/100) and (max-aspect-ratio:5/4), (vertical-viewport-segments:2){@media(max-height:880px){#site.duet .stage .story{gap:.72dvh}#site.duet .stage .story p.textFlow{line-height:1.28}#site.duet .stage #page5.entry .entryBody .textFlow{line-height:1.22}}}</style><style id="cover-layout">@media (((min-width:360px) and (max-width:480px) and (min-height:520px) and (max-height:695px) and (min-aspect-ratio:61/100) and (max-aspect-ratio:4/5)) or ((min-height:350px) and (max-height:480px) and (min-width:540px) and (max-width:710px) and (min-aspect-ratio:7/5) and (max-aspect-ratio:17/10))){/* The browser already excludes its controls. #site also pads all four safe insets. */
+
+ #site.duet{--rail:62px;--gutter:clamp(10px,2.9vw,16px)}
+ #site.duet header{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 2 * var(--gutter));margin-inline:auto;gap:4px;padding-block:10px 6px}
+ #site.duet header nav{
+  position:absolute;z-index:12;inset:auto max(7px,env(safe-area-inset-right,0px)) auto auto;
+  top:calc(50% + 13px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;
+  margin:0;width:var(--rail);height:auto;padding:4px;gap:4px;flex:none;border-radius:29px;
+  box-shadow:0 4px 18px #0719181a,inset 0 0 0 .7px #ffffff24;
+  background:color-mix(in srgb,var(--panel) 78%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+ }
+ #site.duet header nav label{
+  padding:7px 0;gap:4px;border-radius:23px;min-width:0;width:100%;flex:none;
+  min-height:57px;height:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-size:12px;line-height:1.15;letter-spacing:0;white-space:normal;text-align:center
+ }
+ #site.duet:has(#english:checked) header nav label{font-size:10.5px;letter-spacing:-.015em}
+ #site.duet header nav label::before{content:"";display:block;width:23px;height:23px;background:currentColor;-webkit-mask:var(--glyph) center / contain no-repeat;mask:var(--glyph) center / contain no-repeat}
+ #site.duet header nav label[for="pg0"]{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%207%2012%202%2022%207%2012%2012Z%20M2%2012%2012%2017%2022%2012%20M2%2017%2012%2022%2022%2017%22%2F%3E%3C%2Fsvg%3E")}
+ #site.duet header nav label[for="pg4"]{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%204Q3%203%204%203H9Q10%203%2010%204V9Q10%2010%209%2010H4Q3%2010%203%209ZM15%2014H20Q21%2014%2021%2015V20Q21%2021%2020%2021H15Q14%2021%2014%2020V15Q14%2014%2015%2014ZM4%2014H9Q10%2014%2010%2015V20Q10%2021%209%2021H4Q3%2021%203%2020V15Q3%2014%204%2014ZM17.5%202.5%2021.5%206.5%2017.5%2010.5%2013.5%206.5Z%22%2F%3E%3C%2Fsvg%3E")}
+ #site.duet header nav label[for="pg5"]{--glyph:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M6%202.5H18Q20%202.5%2020%204.5V19.5Q20%2021.5%2018%2021.5H6Q4%2021.5%204%2019.5V4.5Q4%202.5%206%202.5ZM8.5%202.5V21.5M12%208H16.5M12%2012H15%22%2F%3E%3C%2Fsvg%3E")}
+ #site.duet .stage{width:calc(100% - var(--rail) - var(--gutter) - 16px);margin-inline:var(--gutter) auto}
+ @media(orientation:landscape){
+  #site.duet{--gutter:13px}
+  #site.duet #page0.research .studies{gap:max(9px,3cqh);height:92%;width:98%}
+  #site.duet header{padding-block:5px}
+  #site.duet .stage #page5.entry{
+   grid-template: minmax(0,1fr) / minmax(0,56fr) minmax(0,41fr);gap:3%;
+   --entry-type:clamp(11px,2.25cqw,13px);--entry-leading:1.31;--entry-meta:10px;--entry-title:clamp(18px,3.8cqw,22px)
+  }
+  #page5.entry .entryText{display:grid;gap:1.65cqh}
+  #page5.entry :is(.entryBody,.entryArt){grid-row:auto}
+  #noteBook .nbStory{grid-template:minmax(0,1fr) / minmax(0,59fr) minmax(0,38fr);gap:3%}
+  #noteBook .nbStory.plain{grid-template-rows:minmax(0,1fr)}
+  #noteBook .nbCopy{display:flex}
+  #noteBook :is(.nbArt,.nbBody){grid-row:auto}
+  #site.duet #pg5:checked~.stage #noteBook:not([hidden]){--nb-step:5px;--nb-label:10.5px;--nb-font:clamp(12px,2.4cqw,14px);--nb-title:clamp(18px,3.7cqw,23px)}
+  #site.duet #noteBook .nbStory h1{-webkit-line-clamp:2}
+  #site.duet #noteBook .nbBody{line-height:1.31}
+  #site.duet:has(#pg5:checked) .wall:after{background:linear-gradient(95deg,color-mix(in srgb,var(--paper) 86%,transparent) 5%,color-mix(in srgb,var(--paper) 72%,transparent) 58%,transparent)}
+ 
+ }
+ @media(orientation:portrait){
+  #page4 .product:not(:has(.learnSwitch:checked)){grid-template-columns:34% minmax(0,1fr);gap:3%}
+  #page4 .product:not(:has(.learnSwitch:checked)) .destinations{column-gap:5px;font-size:11px;letter-spacing:-.015em}
+  #page4 .product:not(:has(.learnSwitch:checked)) .openTool{padding-inline:.47em}
+  #page4 .deviceTip{max-width:100%;text-align:center;text-wrap:balance}
+  #site.duet #pg5:checked~.stage #noteBook:not([hidden]){--nb-step:6px;--nb-title:clamp(20px,7cqw,25px);--nb-font:clamp(13px,4.35cqw,15px)}
+  #noteBook .nbStory:not(.plain){grid-template-rows:auto auto minmax(0,26cqh) minmax(0,1fr)}
+  #noteBook .nbBody{line-height:1.38}
+  #site:has(#english:checked) #noteBook .nbBody{line-height:1.32}
+  @media (max-height:590px){
+   #noteBook .nbStory:not(.plain){grid-template-rows:auto auto minmax(0,25cqh) minmax(0,1fr)}
+  }
+ }
+ #site.duet:has(#openCV:checked) header nav{display:none}
+ #site.duet:has(#openCV:checked) .stage{width:calc(100% - 2 * var(--gutter))}}</style></head><body><div id="site" class="duet"><style id="studio-tone">/*studio-tone-2 [[6,99,98,-1,57,16],[6,100,98,0,58,17],[7,94,98,1,56,18],[5,98,99,1,54,16],[6,97,98,0,56,18],[0,0,1,0,0,1]]*/
 #site.duet:is(:has(#tone0:checked),:has(#byPage:checked):has(:is(#pg5):checked)){--paper:#183130;--ink:#fbfcf2;--copy:#e2efe4;--soft:#c9eabc;--accent:#cae5ae;--btnInk:#153931;--panel:#2a504a;--marker:#c4e1a6;--alt:#8dc9b3;--sig:#2d6e53;--shine:#cae5ae;--bodyTone:#1a3f33;}#site.duet:is(:has(#tone0:checked),:has(#byPage:checked):has(:is(#pg5):checked)):has(#paperMode:checked){--paper:#f6f8ef;--ink:#1a3f33;--copy:#365a4e;--soft:#33664d;--accent:#2d6e53;--btnInk:#f7faef;--panel:#f9fff7;--marker:#56784a;--alt:#3b877f;--sig:#2d6e53;--shine:#cae5ae;--bodyTone:#1a3f33;}#site.duet:is(:has(#tone0:checked),:has(#byPage:checked):has(:is(#pg5):checked)){--opacity:.49;--glass:43%;--blur:calc(var(--u)*16);--photoGrade:brightness(106%) contrast(98%) saturate(99%);--warm:#89bffe;--cast:0.52%;--logoGrade:saturate(99%) brightness(102.7%) contrast(98%)}#site.duet:is(:has(#tone0:checked),:has(#byPage:checked):has(:is(#pg5):checked)):has(#paperMode:checked){--opacity:.38}#site label:has(#tone0) i{--lo:#2d6e53!important;--hi:#cae5ae!important}
 #site.duet:is(:has(#tone1:checked)){--paper:#1d3049;--ink:#f7fbff;--copy:#dfebf3;--soft:#b9e0f3;--accent:#b3e1f8;--btnInk:#193855;--panel:#2d4e69;--marker:#a4d2ec;--alt:#b9dcde;--sig:#336289;--shine:#b3e1f8;--bodyTone:#153856;}#site.duet:is(:has(#tone1:checked)):has(#paperMode:checked){--paper:#f3f9fb;--ink:#153856;--copy:#375775;--soft:#286189;--accent:#336289;--btnInk:#f8fcff;--panel:#fcfeff;--marker:#3f7493;--alt:#3b7d86;--sig:#336289;--shine:#b3e1f8;--bodyTone:#153856;}#site.duet:is(:has(#tone1:checked)){--opacity:.49;--glass:42%;--blur:calc(var(--u)*17);--photoGrade:brightness(106%) contrast(98%) saturate(100%);--warm:#ffbd72;--cast:0%;--logoGrade:saturate(100%) brightness(102.7%) contrast(98%)}#site.duet:is(:has(#tone1:checked)):has(#paperMode:checked){--opacity:.38}#site label:has(#tone1) i{--lo:#336289!important;--hi:#b3e1f8!important}
 #site.duet:is(:has(#tone2:checked),:has(#byPage:checked):has(:is(#pg0,#pg1,#pg2,#pg3,#pg6,#pg7):checked)){--paper:#253f40;--ink:#fffff8;--copy:#e3f0ea;--soft:#b8e8d8;--accent:#c0eee1;--btnInk:#173f3d;--panel:#3d5e5b;--marker:#bae2de;--alt:#a3c5d8;--sig:#2e6f6d;--shine:#c0eee1;--bodyTone:#193e3e;}#site.duet:is(:has(#tone2:checked),:has(#byPage:checked):has(:is(#pg0,#pg1,#pg2,#pg3,#pg6,#pg7):checked)):has(#paperMode:checked){--paper:#f5f8f4;--ink:#193e3e;--copy:#3a575a;--soft:#2b6466;--accent:#2e6f6d;--btnInk:#fffffa;--panel:#fefffb;--marker:#568481;--alt:#5a7898;--sig:#2e6f6d;--shine:#c0eee1;--bodyTone:#193e3e;}#site.duet:is(:has(#tone2:checked),:has(#byPage:checked):has(:is(#pg0,#pg1,#pg2,#pg3,#pg6,#pg7):checked)){--opacity:.49;--glass:44%;--blur:calc(var(--u)*18);--photoGrade:brightness(107%) contrast(98%) saturate(94%);--warm:#ffbd72;--cast:0.52%;--logoGrade:saturate(94%) brightness(103.15%) contrast(98%)}#site.duet:is(:has(#tone2:checked),:has(#byPage:checked):has(:is(#pg0,#pg1,#pg2,#pg3,#pg6,#pg7):checked)):has(#paperMode:checked){--opacity:.38}#site label:has(#tone2) i{--lo:#2e6f6d!important;--hi:#c0eee1!important}
